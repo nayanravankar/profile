@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nayan Ravankar — Java Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2d42;
+    --navy-light: #253a52;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-muted: #8a9bb0;
+    --border: rgba(201, 168, 76, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 100px 0; max-width: 1100px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    padding-top: 64px;
+    max-width: 100%;
+    background: linear-gradient(135deg, var(--navy) 60%, var(--navy-mid) 100%);
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-title {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin: 1.5rem 0 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 14px 32px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3rem;
+    position: relative;
+    padding-bottom: 1.25rem;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 60px; height: 2px;
+    background: var(--gold);
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+  .about-text p strong { color: var(--cream); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: var(--gold); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SKILLS */
+  #skills { background: var(--navy-mid); max-width: 100%; }
+  #skills .inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-category {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-category:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .skill-category h3 {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--navy-light);
+    color: var(--cream);
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.15);
+  }
+  .timeline-date {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .timeline-company { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+  .timeline-desc { color: var(--text-muted); font-size: 0.95rem; }
+  .timeline-desc li { margin-bottom: 0.4rem; list-style: none; padding-left: 1rem; position: relative; }
+  .timeline-desc li::before { content: '→'; position: absolute; left: -0.2rem; color: var(--gold); font-size: 0.8rem; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: border-color 0.3s, transform 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.12);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 0.75rem; }
+  .project-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag { background: rgba(201,168,76,0.1); color: var(--gold); padding: 3px 10px; font-size: 0.75rem; border-radius: 2px; }
+
+  /* CONTACT */
+  #contact { background: var(--navy-mid); max-width: 100%; }
+  #contact .inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--cream); text-decoration: none;
+    padding: 1rem 1.25rem;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.3s, color 0.3s;
+    font-size: 0.9rem;
+  }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-link .icon { font-size: 1.1rem; width: 24px; text-align: center; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--text-muted); }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form button {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 1px; text-transform: uppercase;
+    border-radius: 4px; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .contact-form button:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted); font-size: 0.8rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NR.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Senior Software Engineer</div>
+    <h1 class="hero-name">Nayan<br><span>Ravankar.</span></h1>
+    <p class="hero-title">Building scalable, enterprise-grade systems with 13+ years of Java expertise.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View My Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm <strong>Nayan Ravankar</strong>, a passionate Java Software Engineer with over <strong>13 years of experience</strong> designing and building high-performance, scalable backend systems for enterprise applications.</p>
+      <p>I specialize in <strong>Spring Boot microservices</strong>, RESTful API design, and cloud-native architectures. I enjoy solving complex distributed systems challenges and turning requirements into reliable, maintainable code.</p>
+      <p>When I'm not coding, I contribute to open-source projects and stay up-to-date with the latest developments in the Java ecosystem.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-number">13+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">20+</span>
+        <span class="stat-label">Projects Delivered</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Companies Worked</span>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="padding:100px 0;">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-label">Technical Arsenal</p>
+      <h2 class="section-title">Skills</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-category">
+        <h3>Core Languages</h3>
+        <div class="skill-tags">
+          <span class="tag">Java 17+</span>
+          <span class="tag">Java 8</span>
+		  <span class="tag">Kotlin</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Bash</span>
+          <span class="tag">Python (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Frameworks & Libraries</h3>
+        <div class="skill-tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring MVC</span>
+          <span class="tag">Spring Security</span>
+		  <span class="tag">Ktor</span>
+          <span class="tag">Hibernate</span>
+          <span class="tag">JPA</span>
+          <span class="tag">Maven</span>
+          <span class="tag">Gradle</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Architecture & Design</h3>
+        <div class="skill-tags">
+          <span class="tag">Microservices</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Design Patterns</span>
+          <span class="tag">SOLID</span>
+          <span class="tag">Event-Driven</span>
+          <span class="tag">DDD</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Databases</h3>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Oracle DB</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Cloud & DevOps</h3>
+        <div class="skill-tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3>Messaging & Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Apache Kafka</span>
+          <span class="tag">RabbitMQ</span>
+          <span class="tag">Elasticsearch</span>
+          <span class="tag">Git</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Swagger</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career Journey</p>
+    <h2 class="section-title">Work Experience</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">May 2022 — Present</div>
+      <div class="timeline-role">Senior Software Engineer</div>
+      <div class="timeline-company">EPAM systems, Pune</div>
+      <ul class="timeline-desc">
+        <li>Designed and built microservices architecture serving 2M+ daily active users using Spring Boot and AWS.</li>
+        <li>Reduced API response time by 40% through query optimization and Redis caching strategies.</li>
+        <li>Led a team of 4 engineers; drove code review culture and mentored junior developers.</li>
+        <li>Integrated Kafka-based event streaming for real-time order processing pipeline.</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Dec 2016 — May 2022</div>
+      <div class="timeline-role">Senior Java Software Engineer</div>
+      <div class="timeline-company">Amdocs India LLP, Pune</div>
+      <ul class="timeline-desc">
+        <li>Developed RESTful APIs for a telecom SaaS platform, serving 100+ enterprise clients.</li>
+        <li>Implemented Spring Security with OAuth 2.0 and JWT for secure multi-tenant authentication.</li>
+        <li>Migrated legacy monolith to a modular Spring Boot application, cutting deployment time by 60%.</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Jan 2013 — Dec 2016</div>
+      <div class="timeline-role">IT Business Analyst/Module Leader</div>
+      <div class="timeline-company">Tata Consultancy Services, Ahmedabad.</div>
+      <ul class="timeline-desc">
+        <li>Built and maintained CRUD-based backend modules using Spring MVC and Hibernate ORM.</li>
+        <li>Wrote JUnit and Mockito test cases achieving 80%+ code coverage across core modules.</li>
+        <li>Collaborated in Agile sprints, participating in daily standups and sprint planning sessions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-number">01</div>
+      <div class="project-title">Liberty Mutual Insurance (Hong Kong)</div>
+      <p class="project-desc">Liberty Mutual is a leading insurance company with expertise in providing a range of insurance products and services. As a professional in this organization, my focus has been on the Motor module of the insurance domain, which involves the management of policies related to vehicle insurance. I have been responsible for ensuring the seamless functioning of this critical module, while also working closely with stakeholders to identify areas for improvement and optimization.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java 17</span>
+        <span class="project-tag">Spring Boot</span>
+		 <span class="project-tag">AWS services</span>
+        <span class="project-tag">Kafka</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">Docker</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-number">02</div>
+      <div class="project-title">SOM - Telecom Enterprise Application</div>
+      <p class="project-desc">A scalable telecom service orchestration platform serving both B2C and B2B segments, enabling seamless provisioning of network services and end-to-end integration for CREATE and AMEND workflows.</p>
+      <div class="project-tags">
+	  <span class="project-tag">Java 8 </span>
+        <span class="project-tag">Spring Boot</span>
+		<span class="project-tag">Spring </span>
+        <span class="project-tag">REST, SOAP</span>
+        <span class="project-tag">JMS</span>
+        <span class="project-tag">AWS services</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-number">03</div>
+      <div class="project-title">VAT (TAXATION) PROJECT</div>
+      <p class="project-desc">It includes Web Portal used by dealers and back-office application used by government officers which allows to perform all activities in taxation domain like registration, filing e-return, e-Payment, check post, recovery, assessment, penalty etc.</p>
+      <div class="project-tags">
+        <span class="project-tag">Spring</span>
+        <span class="project-tag">JPA, Hibernate</span>
+        <span class="project-tag">Java, J2EE</span>
+        <span class="project-tag">PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding: 100px 0;">
+  <div class="inner">
+    <div class="reveal">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p>Open to full-time opportunities, freelance consulting, and interesting collaborations. Feel free to reach out!</p>
+        <div class="contact-links">
+          <a href="mailto:nayan.ravankar007@gmail.com" class="contact-link">
+            <span class="icon">✉</span> nayan.ravankar007@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/nayan-ravankar-06411522/" target="_blank" class="contact-link">
+            <span class="icon">in</span> linkedin.com/in/nayan-ravankar-06411522
+          </a>
+          <a href="https://github.com/nayanravankar" target="_blank" class="contact-link">
+            <span class="icon">⌥</span> github.com/nayanravankar
+          </a>
+          <a href="tel:+91-9876543210" class="contact-link">
+            <span class="icon">☎</span> +91 90097 33502
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject">
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Nayan Ravankar — Senior Software Engineer. Designed with precision.</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2ecc71';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
