@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional profile of Nayan Ravankar — Senior Java Backend Engineer and Technical Lead with 13+ years of experience in enterprise software, distributed systems and AI-assisted engineering.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Nayan Ravankar | Senior Java Backend Engineer & Technical Lead</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5e6b78;
+      --soft: #eef1f4;
+      --line: #dce2e8;
+      --paper: #ffffff;
+      --canvas: #f6f8fa;
+      --accent: #245b78;
+      --accent-soft: #eaf2f6;
+      --max: 1120px;
+      --radius: 14px;
+      --shadow: 0 12px 34px rgba(24, 39, 55, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--canvas); color: var(--ink);
+      font: 16px/1.68 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
+    }
+    .nav { height: 68px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; text-decoration:none; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display:flex; gap:25px; align-items:center; }
+    .nav-links a { color: var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
+    .nav-links a:hover, .text-link:hover { color:var(--accent); }
+    .nav-cta { border:1px solid var(--line); border-radius:8px; padding:8px 13px; color:var(--ink)!important; }
+    .menu-button { display:none; border:1px solid var(--line); background:white; border-radius:8px; padding:8px 11px; font:inherit; }
+    .hero { padding: 92px 0 76px; background:linear-gradient(120deg,#fff 0%,#f3f6f8 100%); border-bottom:1px solid var(--line); }
+    .hero-grid { display:grid; grid-template-columns: minmax(0,1.55fr) minmax(250px,.75fr); gap:64px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.13em; font-size:.76rem; font-weight:800; margin:0 0 18px; }
+    h1 { font-size:clamp(2.7rem,6vw,4.8rem); line-height:1.04; letter-spacing:-.065em; margin:0; max-width:780px; }
+    .headline { margin:20px 0 0; font-size:clamp(1.08rem,2vw,1.35rem); color:#344454; font-weight:600; }
+    .intro { max-width:730px; color:var(--muted); font-size:1.04rem; margin:17px 0 28px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 17px; border-radius:8px; text-decoration:none; font-weight:700; font-size:.91rem; border:1px solid var(--accent); }
+    .button.primary { background:var(--accent); color:#fff; }
+    .button.secondary { color:var(--accent); background:transparent; }
+    .button:hover { transform:translateY(-1px); box-shadow:var(--shadow); }
+    .profile-panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:25px; box-shadow:var(--shadow); }
+    .panel-label { color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+    .panel-value { font-size:1.04rem; font-weight:700; margin:4px 0 16px; }
+    .panel-value:last-child { margin-bottom:0; }
+    .quick-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:32px; max-width:650px; }
+    .fact { border-left:2px solid var(--accent); padding-left:12px; }
+    .fact strong { display:block; font-size:1.35rem; letter-spacing:-.04em; }
+    .fact span { display:block; color:var(--muted); font-size:.78rem; }
+    section { padding:76px 0; }
+    .section-head { max-width:720px; margin-bottom:30px; }
+    .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; font-weight:800; margin:0 0 8px; }
+    h2 { font-size:clamp(1.85rem,4vw,2.5rem); letter-spacing:-.045em; line-height:1.15; margin:0 0 12px; }
+    .section-lead { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:42px; align-items:start; }
+    .about-copy p { margin:0 0 15px; color:var(--muted); }
+    .about-copy strong { color:var(--ink); }
+    .principles { display:grid; gap:12px; }
+    .principle { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:15px 17px; }
+    .principle strong { display:block; font-size:.95rem; margin-bottom:3px; }
+    .principle span { color:var(--muted); font-size:.88rem; }
+    .skills-section { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skill-card { background:var(--canvas); border:1px solid var(--line); border-radius:11px; padding:19px; }
+    .skill-card h3 { font-size:.95rem; margin:0 0 12px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag { background:#fff; border:1px solid #dce3e8; color:#344454; border-radius:6px; padding:5px 9px; font-size:.78rem; font-weight:600; }
+    .experience-list { display:grid; gap:18px; }
+    .experience-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:25px 27px; box-shadow:0 5px 18px rgba(24,39,55,.035); }
+    .experience-top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:13px; }
+    .company { font-size:1.2rem; font-weight:800; letter-spacing:-.025em; }
+    .role { color:var(--muted); font-weight:600; font-size:.91rem; }
+    .date { color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:5px 9px; white-space:nowrap; font-size:.78rem; font-weight:800; }
+    .client { margin:12px 0 6px; font-weight:700; }
+    .project-intro { color:var(--muted); margin:5px 0 14px; }
+    .experience-card ul { margin:8px 0 14px; padding-left:19px; color:#4d5b68; }
+    .experience-card li { margin:5px 0; padding-left:3px; }
+    .stack { border-top:1px solid var(--line); padding-top:12px; color:var(--muted); font-size:.85rem; }
+    .stack strong { color:var(--ink); }
+    .subproject { margin-top:18px; padding:17px; background:var(--canvas); border:1px solid var(--line); border-radius:10px; }
+    .subproject h4 { margin:0 0 7px; font-size:.96rem; }
+    .subproject p { margin:0 0 7px; color:var(--muted); font-size:.91rem; }
+    .ai-section { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .ai-card { display:grid; grid-template-columns:.85fr 1.15fr; gap:30px; background:var(--canvas); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+    .ai-card h3 { margin:0 0 8px; font-size:1.15rem; }
+    .ai-card p { margin:0; color:var(--muted); }
+    .lifecycle { display:flex; flex-wrap:wrap; gap:8px; align-content:start; }
+    .step { border:1px solid #d8e0e6; background:#fff; padding:7px 10px; border-radius:7px; font-size:.8rem; font-weight:650; color:#40515f; }
+    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .project { background:#fff; border:1px solid var(--line); border-radius:11px; padding:20px; }
+    .project .type { color:var(--accent); text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; font-weight:800; }
+    .project h3 { font-size:1.05rem; margin:8px 0; }
+    .project p { color:var(--muted); font-size:.9rem; margin:0; }
+    .cert-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .cert { display:flex; gap:12px; align-items:flex-start; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:9px; }
+    .cert-mark { color:var(--accent); font-size:1.05rem; font-weight:900; line-height:1.3; }
+    .cert span:last-child { font-weight:650; font-size:.91rem; }
+    .education { background:#fff; border-top:1px solid var(--line); }
+    .education-list { display:grid; gap:10px; }
+    .education-item { display:flex; justify-content:space-between; gap:20px; padding:13px 0; border-bottom:1px solid var(--line); }
+    .education-item:last-child { border-bottom:0; }
+    .education-item strong { display:block; }
+    .education-item span { color:var(--muted); font-size:.88rem; }
+    .contact { background:#172b3a; color:#fff; }
+    .contact .section-kicker { color:#a9c6d5; }
+    .contact .section-lead { color:#c0cbd3; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:start; }
+    .contact-links { display:grid; gap:10px; }
+    .contact-link { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; padding:12px 14px; border:1px solid rgba(255,255,255,.18); border-radius:8px; }
+    .contact-link:hover { background:rgba(255,255,255,.07); }
+    .contact-note { color:#c0cbd3; font-size:.94rem; }
+    footer { background:#10212e; color:#aebbc5; padding:19px 0; font-size:.82rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; }
+    .text-link { color:var(--accent); font-weight:700; text-decoration:none; }
+    @media (max-width:850px) {
+      .hero-grid,.about-grid,.ai-card,.contact-grid { grid-template-columns:1fr; gap:26px; }
+      .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .projects-grid { grid-template-columns:1fr 1fr; }
+      .hero { padding-top:68px; }
+    }
+    @media (max-width:620px) {
+      .container { width:min(100% - 30px,var(--max)); }
+      .nav { height:60px; }
+      .menu-button { display:block; }
+      .nav-links { display:none; position:absolute; top:60px; left:0; right:0; padding:14px 20px 18px; background:#fff; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:13px; }
+      .nav-links.open { display:flex; }
+      .hero { padding:58px 0 52px; }
+      section { padding:57px 0; }
+      .quick-facts { grid-template-columns:repeat(3,1fr); gap:8px; }
+      .fact strong { font-size:1.12rem; }
+      .fact span { font-size:.68rem; }
+      .skills-grid,.projects-grid,.cert-grid { grid-template-columns:1fr; }
+      .experience-card { padding:19px; }
+      .experience-top { flex-direction:column; gap:8px; }
+      .date { white-space:normal; }
+      .education-item { flex-direction:column; gap:2px; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition:none!important; animation:none!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Nayan Ravankar home">NR<span>.</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#about">Profile</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Experience</a>
+        <a href="#ai-engineering">AI Engineering</a>
+        <a href="#credentials">Credentials</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Engineering Leadership · Backend Platforms · AI-enabled Development</p>
+          <h1>Nayan Ravankar</h1>
+          <p class="headline">Senior Java Backend Engineer | Technical Lead</p>
+          <p class="intro">
+            I design and deliver enterprise backend systems, with 13+ years of experience across
+            insurance and telecommunications. My work spans distributed microservices, event-sourced
+            platforms, cloud integrations and technical delivery leadership. I am also building
+            AI-powered agents to streamline the software development lifecycle.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#experience">Explore experience</a>
+            <a class="button secondary" href="mailto:nayan.ravankar007@gmail.com">Get in touch</a>
+          </div>
+          <div class="quick-facts" aria-label="Career highlights">
+            <div class="fact"><strong>13+</strong><span>Years in software</span></div>
+            <div class="fact"><strong>3</strong><span>Organizations</span></div>
+            <div class="fact"><strong>2</strong><span>Insurance clients at EPAM</span></div>
+          </div>
+        </div>
+        <aside class="profile-panel">
+          <div class="panel-label">Professional focus</div>
+          <div class="panel-value">Backend engineering & distributed systems</div>
+          <div class="panel-label">Current client engagement</div>
+          <div class="panel-value">Swiss Re · Technical Lead responsibilities</div>
+          <div class="panel-label">Core technologies</div>
+          <div class="panel-value">Java · Kotlin · Ktor · Kafka · MongoDB · gRPC</div>
+          <div class="panel-label">AI engineering</div>
+          <div class="panel-value">GitHub Copilot custom agents & orchestration</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Professional profile</p>
+          <h2>About</h2>
+          <p class="section-lead">A hands-on engineering professional focused on reliable platforms, thoughtful architecture and effective delivery.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I am a <strong>Senior Java Backend Engineer</strong> with more than 13 years of experience
+              building and supporting enterprise software. I have worked across insurance and
+              telecommunications, contributing to backend services, integrations and business-critical workflows.
+            </p>
+            <p>
+              My technical experience includes <strong>Java, Kotlin, Spring Boot, Ktor, microservices,
+              event-driven architecture and event sourcing</strong>, alongside messaging, persistence
+              and cloud technologies. In my current Swiss Re engagement, I take on Technical Lead
+              responsibilities spanning technical design, estimation, refinement, sprint planning,
+              code reviews, mentoring and delivery coordination.
+            </p>
+            <p>
+              I am also building <strong>GitHub Copilot custom agents</strong>, including an orchestrator
+              agent intended to coordinate feature work from requirement analysis and design through
+              implementation, testing, review and documentation.
+            </p>
+          </div>
+          <div class="principles">
+            <div class="principle"><strong>Architecture with clear boundaries</strong><span>Microservices, event-driven workflows and domain-oriented design.</span></div>
+            <div class="principle"><strong>Hands-on technical leadership</strong><span>Design guidance, estimation, engineering reviews and team delivery.</span></div>
+            <div class="principle"><strong>Operational ownership</strong><span>Production troubleshooting, root-cause analysis and service reliability.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="expertise">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Technical capabilities</p>
+          <h2>Areas of expertise</h2>
+          <p class="section-lead">A selection of technologies and engineering practices from my professional experience.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>Languages</h3><div class="tags"><span class="tag">Java 8–21</span><span class="tag">Kotlin</span></div></article>
+          <article class="skill-card"><h3>Frameworks</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Spring Framework</span><span class="tag">Spring MVC</span><span class="tag">Ktor</span><span class="tag">Hibernate / JPA</span></div></article>
+          <article class="skill-card"><h3>Architecture & design</h3><div class="tags"><span class="tag">Microservices</span><span class="tag">Event Sourcing</span><span class="tag">Event-driven systems</span><span class="tag">Distributed systems</span><span class="tag">REST APIs</span></div></article>
+          <article class="skill-card"><h3>Messaging & integration</h3><div class="tags"><span class="tag">Kafka</span><span class="tag">Redpanda</span><span class="tag">gRPC</span><span class="tag">Protocol Buffers</span><span class="tag">AWS SNS / SQS</span></div></article>
+          <article class="skill-card"><h3>Data platforms</h3><div class="tags"><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span><span class="tag">MS SQL Server</span><span class="tag">Oracle</span><span class="tag">Redis</span><span class="tag">DynamoDB</span></div></article>
+          <article class="skill-card"><h3>Cloud & delivery</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Microsoft Azure</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Jenkins</span></div></article>
+          <article class="skill-card"><h3>Observability</h3><div class="tags"><span class="tag">CloudWatch</span><span class="tag">Datadog</span><span class="tag">Elasticsearch</span><span class="tag">Kibana</span><span class="tag">Grafana</span><span class="tag">Splunk</span></div></article>
+          <article class="skill-card"><h3>AI engineering</h3><div class="tags"><span class="tag">GitHub Copilot custom agents</span><span class="tag">Agent orchestration</span><span class="tag">AI-assisted SDLC</span></div></article>
+          <article class="skill-card"><h3>Engineering tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Jenkins</span><span class="tag">IntelliJ IDEA</span><span class="tag">Jira</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Career history</p>
+          <h2>Professional experience</h2>
+          <p class="section-lead">Client engagements and responsibilities, presented under each employer.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><div class="company">EPAM Systems</div><div class="role">Senior Software Engineer · Technical Lead responsibilities on current engagement</div></div>
+              <span class="date">May 2022 – Present</span>
+            </div>
+            <div class="client">Swiss Re – Global Headquarters <span class="role">| February 2025 – Present</span></div>
+            <div class="project-intro"><strong>Project: Event-Sourced Insurance Platform.</strong> An event-sourced microservices platform supporting insurance lifecycle workflows such as case management, policy operations, customer profiles, coverage, proposals, decisions, reporting and document generation.</div>
+            <ul>
+              <li>Lead technical design and development of distributed backend services using Java, Kotlin and Ktor.</li>
+              <li>Break down epics and features into technical tasks; drive effort estimation, requirement refinement, sprint planning and delivery coordination.</li>
+              <li>Review technical designs, define implementation approaches, guide developers, conduct code reviews and mentor team members.</li>
+              <li>Contribute to event-sourced and event-driven architecture, including domain modelling, event processing and projections using Kafka/Redpanda, Occurrent and MongoDB.</li>
+              <li>Implement service integrations and inter-service communication using gRPC and Protocol Buffers.</li>
+              <li>Collaborate with architects, product owners and stakeholders; support production troubleshooting and root-cause analysis.</li>
+            </ul>
+            <div class="subproject">
+              <h4>Shared Notification Microservice</h4>
+              <p>Led the design and development of an independent, reusable notification service providing centralized capabilities across multiple business services. The solution includes gRPC and Protobuf communication, Azure Email Service and Azure AD integration, template and dynamic-content management, recipient management, notification configuration, and failure/retry handling.</p>
+            </div>
+            <div class="stack"><strong>Technology:</strong> Java, Kotlin, Ktor, Occurrent, Event Sourcing, Kafka/Redpanda, gRPC, Protobuf, MongoDB, Azure.</div>
+
+            <div class="client" style="margin-top:22px">Liberty Mutual Insurance – Hong Kong <span class="role">| May 2022 – January 2025</span></div>
+            <div class="project-intro"><strong>Projects: Motor Insurance; CS-Workflow (Graph API).</strong> Enterprise insurance applications supporting motor insurance workflows, pricing calculations, premium generation, policy-related operations and operational workflows.</div>
+            <ul>
+              <li>Developed and enhanced backend services and integrations supporting motor insurance business operations.</li>
+              <li>Contributed to pricing calculations, premium generation and insurance workflow implementations.</li>
+              <li>Supported technical enhancements for the CS-Workflow (Graph API) module.</li>
+              <li>Participated in technical design, code reviews, delivery coordination and production support.</li>
+            </ul>
+            <div class="stack"><strong>Technology:</strong> Java, Spring Boot, Spring Framework, MS SQL, Apigee, AWS, SNS, REST, SOAP.</div>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><div class="company">Amdocs</div><div class="role">Software Developer</div></div>
+              <span class="date">December 2016 – May 2022</span>
+            </div>
+            <div class="client">Orange Spain – SOM B2C</div>
+            <div class="project-intro">Mobile service-order workflows covering provide, modify, cease, suspend, resume and change-of-ownership flows.</div>
+            <ul><li>Built frameworks for third-party interface consumers, exposed REST web services and worked on MEC modelling.</li></ul>
+            <div class="stack"><strong>Technology:</strong> Java, PostgreSQL, REST and SOAP web services, Git, Maven, Kubernetes, Docker, Helm, Jira.</div>
+
+            <div class="client" style="margin-top:19px">Telefonica Chile – Service Order Management</div>
+            <div class="project-intro">Worked across SOM, USM, BIRT reports, ANN metadata for the USM GUI and Elasticsearch.</div>
+            <ul><li>Performed requirement analysis, modelling and design; developed reusable components and participated in code reviews.</li></ul>
+            <div class="stack"><strong>Technology:</strong> Java, JMS, REST, SOAP, Oracle DB, Perforce, Maven, Rally, Elasticsearch, Kibana, Grafana.</div>
+
+            <div class="client" style="margin-top:19px">NET Claro Brazil – Service Order Management</div>
+            <div class="project-intro">Triple-play service-order workflows covering order decomposition, service fulfilment and integration with internal Amdocs modules.</div>
+            <ul><li>Contributed to development, UAT, production support and end-to-end delivery.</li></ul>
+            <div class="stack"><strong>Technology:</strong> Java, JMS, SOAP, Oracle Database, Oracle WebLogic, Perforce, Maven, Rally, Elasticsearch, Kibana.</div>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div><div class="company">Tata Consultancy Services</div><div class="role">IT Business Analyst / Module Leader</div></div>
+              <span class="date">January 2013 – December 2016</span>
+            </div>
+            <div class="client">VAT (Taxation) Project</div>
+            <p class="project-intro">A dealer web portal and back-office application for government officers supporting taxation activities including registration, e-return filing, e-payment, check post, recovery, assessment and penalties.</p>
+            <ul>
+              <li>Worked as Developer and Module Lead on the taxation platform.</li>
+              <li>Received two On the Spot awards for resolving technical project issues.</li>
+              <li>Delivered assigned modules in accordance with project quality standards.</li>
+            </ul>
+            <div class="stack"><strong>Technology:</strong> Java, J2EE, Hibernate, TCS Taxation Framework (Spring-based).</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section" id="ai-engineering">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Emerging engineering practice</p>
+          <h2>AI agent development</h2>
+          <p class="section-lead">Applying agent-based workflows to coordinate and streamline software feature delivery.</p>
+        </div>
+        <div class="ai-card">
+          <div>
+            <h3>Feature Development Orchestrator</h3>
+            <p>Building an orchestrator agent using GitHub Copilot custom agents to coordinate the feature development lifecycle, from understanding requirements through implementation and engineering review.</p>
+          </div>
+          <div class="lifecycle" aria-label="Feature development lifecycle stages">
+            <span class="step">Requirement analysis</span><span class="step">Technical design</span>
+            <span class="step">Task breakdown</span><span class="step">Code implementation</span>
+            <span class="step">Unit testing</span><span class="step">Code review</span>
+            <span class="step">Documentation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Selected client engagements</p>
+          <h2>Industry experience</h2>
+          <p class="section-lead">Experience delivering software in insurance, telecommunications and public-sector taxation domains.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project"><div class="type">Insurance · Switzerland</div><h3>Swiss Re</h3><p>Event-sourced microservices platform for insurance lifecycle workflows, alongside a shared notification service.</p></article>
+          <article class="project"><div class="type">Insurance · Hong Kong</div><h3>Liberty Mutual</h3><p>Motor insurance applications supporting pricing, premium generation and operational workflows.</p></article>
+          <article class="project"><div class="type">Telecommunications</div><h3>Orange · Telefónica · Claro</h3><p>Service Order Management platforms and integrations supporting mobile and triple-play service workflows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="credentials">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Professional development</p>
+          <h2>Certifications</h2>
+          <p class="section-lead">Credentials as provided. Credential links and issue dates can be added when available.</p>
+        </div>
+        <div class="cert-grid">
+          <div class="cert"><span class="cert-mark">✓</span><span>Claude Certified Associate – Foundations</span></div>
+          <div class="cert"><span class="cert-mark">✓</span><span>Claude Certified Developer – Foundations</span></div>
+          <div class="cert"><span class="cert-mark">✓</span><span>Claude Certified Architect – Foundations</span></div>
+          <div class="cert"><span class="cert-mark">✓</span><span>Codex Solutions Practitioner</span></div>
+          <div class="cert"><span class="cert-mark">✓</span><span>OpenAI Technical Practitioner</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Academic background</p>
+          <h2>Education</h2>
+        </div>
+        <div class="education-list">
+          <div class="education-item"><div><strong>B.Tech. – Computer Science</strong><span>Acropolis Institute of Technology and Research, Indore</span></div><span>2012 · 66.02%</span></div>
+          <div class="education-item"><div><strong>Class XII</strong><span>Madhya Pradesh Board</span></div><span>2008 · 83.5%</span></div>
+          <div class="education-item"><div><strong>Class X</strong><span>Madhya Pradesh Board</span></div><span>2006 · 84.44%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2>Let’s connect</h2>
+            <p class="section-lead">For professional conversations, engineering collaboration or relevant opportunities, feel free to reach out.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:nayan.ravankar007@gmail.com">✉ <span>nayan.ravankar007@gmail.com</span></a>
+            <a class="contact-link" href="tel:+919009733502">☎ <span>+91 9009733502</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/nayan-ravankar-06411522/" target="_blank" rel="noopener noreferrer">in <span>LinkedIn profile</span></a>
+            <a class="contact-link" href="https://github.com/nayanravankar" target="_blank" rel="noopener noreferrer">⌘ <span>GitHub profile</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Nayan Ravankar</span>
+      <span>Senior Java Backend Engineer · Technical Lead</span>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
